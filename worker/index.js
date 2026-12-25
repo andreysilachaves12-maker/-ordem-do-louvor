@@ -5,15 +5,22 @@ const page = `<!doctype html>
 .acoes .excluir{background:transparent;color:#ffb8b8;border-color:#915d6e}#youtube-resultados article{display:flex;gap:.85rem;align-items:flex-start}#youtube-resultados img{width:120px;max-width:34%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}#youtube-resultados .resultado-conteudo{flex:1;min-width:0}#youtube-resultados .resultado-conteudo p{margin:.3rem 0 .6rem}#youtube-resultados button{padding:.55rem .75rem}
 #plano-b-musicos{margin-top:1.25rem;padding:.8rem 1rem;border:1px solid #606c91;border-radius:14px;background:#151c31}#plano-b-musicos summary{cursor:pointer;color:#ffce82;font-weight:800;line-height:1.5;padding:.3rem 0}#plano-b-musicos[open] summary{margin-bottom:.5rem}#plano-b-musicos article{background:#1b233b}#adm-grupos{margin-top:1.5rem;padding-top:1.3rem;border-top:1px solid #606c91}#adm-grupos .item-grupo{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid #404967;padding:.7rem 0}#adm-grupos .item-grupo span{overflow-wrap:anywhere}#adm-grupos .excluir-grupo{background:transparent;border-color:#915d6e;color:#ffb8b8}
 .presencas-area{margin:1rem 0}.presencas-area article{padding:1rem}.presencas-area h3{margin:.35rem 0}.presencas-status{font-weight:700;color:#ffce82}.presencas-selecoes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}.presencas-selecoes button{flex:1;min-width:120px}.presencas-selecoes button[aria-pressed=true]{background:#ffce82;color:#221b15}.presencas-apoio{font-size:.9rem;color:#c4cae2}.presencas-detalhes{white-space:pre-wrap;overflow-wrap:anywhere}.presencas-grupos{display:flex;flex-wrap:wrap;gap:.65rem;padding:.65rem;border:1px solid #606c91;border-radius:10px;margin-top:.6rem}.presencas-grupos label{font-weight:normal}.presencas-resumo{margin:.3rem 0}.link-musicos{color:#ffce82;overflow-wrap:anywhere}
-.eventos-area{margin:1rem 0;padding:1rem 0;border-block:1px solid #404967}.evento-editor{padding:.8rem 1rem;border:1px solid #606c91;border-radius:14px;background:#151c31}.evento-editor>summary{cursor:pointer;color:#ffce82;font-weight:800;padding:.45rem 0}.evento-editor fieldset{display:block}.evento-musica{margin-top:.7rem;padding:.8rem;border:1px solid #404967;border-radius:12px}.evento-musica h4{margin:.1rem 0}.evento-musica .acoes button{padding:.55rem .75rem}.evento-agenda{margin:.8rem 0;padding:.7rem .85rem;border-left:3px solid #ffce82;background:#1b233b;border-radius:6px}.evento-agenda p{margin:.25rem 0}.evento-playlist{list-style:none;padding:0;margin:.65rem 0}.evento-playlist li{padding:.8rem 0;border-top:1px solid #404967}.evento-playlist .acoes button,.evento-playlist .acoes a{padding:.6rem .75rem;font-size:.9rem}.evento-playlist h4{margin:.1rem 0;overflow-wrap:anywhere}.evento-acoes{margin-top:1rem}.evento-status{font-size:.9rem}.evento-editor .primary{margin-top:1rem}
+.regente-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:1rem 0 1.25rem;padding:.35rem}.regente-menu button{min-height:3.25rem;padding:.65rem .45rem;font-size:.92rem;line-height:1.25;text-align:center;white-space:normal}.regente-painel{margin-top:1rem}.regente-painel.eventos-area{border:0;padding:0;margin:0}.regente-painel.presencas-area{margin:0}.regente-painel h2{overflow-wrap:anywhere}.eventos-area{margin:1rem 0;padding:1rem 0;border-block:1px solid #404967}.evento-editor{padding:.8rem 1rem;border:1px solid #606c91;border-radius:14px;background:#151c31}.evento-editor>summary{cursor:pointer;color:#ffce82;font-weight:800;padding:.45rem 0}.evento-editor fieldset{display:block}.evento-musica{margin-top:.7rem;padding:.8rem;border:1px solid #404967;border-radius:12px}.evento-musica h4{margin:.1rem 0}.evento-musica .acoes button{padding:.55rem .75rem}.evento-agenda{margin:.8rem 0;padding:.7rem .85rem;border-left:3px solid #ffce82;background:#1b233b;border-radius:6px}.evento-agenda p{margin:.25rem 0}.evento-playlist{list-style:none;padding:0;margin:.65rem 0}.evento-playlist li{padding:.8rem 0;border-top:1px solid #404967}.evento-playlist .acoes button,.evento-playlist .acoes a{padding:.6rem .75rem;font-size:.9rem}.evento-playlist h4{margin:.1rem 0;overflow-wrap:anywhere}.evento-acoes{margin-top:1rem}.evento-status{font-size:.9rem}.evento-editor .primary{margin-top:1rem}
 #player,#confirmar-exclusao,#acesso,#busca-youtube-dialog{width:min(92vw,680px);max-height:90dvh;border:1px solid #606c91;border-radius:18px;background:#1b233b;color:#f7f4ec;padding:1rem}#player::backdrop,#confirmar-exclusao::backdrop,#acesso::backdrop,#busca-youtube-dialog::backdrop{background:#080c18cc}#player-video iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-top:1rem}
 #alertas-config{margin-bottom:1rem;padding:.8rem 1rem;border:1px solid #404967;border-radius:14px;background:#1b233b}#alertas-config p{font-size:.85rem;margin:.35rem 0 0}#alertas-config .acoes{margin-top:0}#alertas-config button{font-size:.9rem;padding:.65rem .8rem}#notificacoes-status{color:#d5e0ff}
 </style></head><body>
 <header><div><div class="marca">♫ &nbsp; Equipe do culto</div><h1>Ordem do Louvor</h1><p>O repertório da igreja em um só lugar.</p></div></header>
 <main><nav aria-label="Área de trabalho"><button id="aba-regente" aria-pressed="true">Regente</button><button id="aba-musicos" aria-pressed="false">Músicos</button><button id="aba-midia" aria-pressed="false">Mídia</button><button id="aba-adm" aria-pressed="false">ADM</button></nav>
 <div id="alertas-config"><div class="acoes"><button id="notificacoes-btn" type="button">🔔 Ativar notificações</button><button id="notificacoes-parar" type="button" hidden>Desativar neste celular</button></div><p id="notificacoes-status" role="status">Receba avisos dos louvores diretamente no seu celular.</p></div>
-<section class="card" id="regente"><div class="secao">Cadastro</div><div id="conta-entrada"><h2>Cadastro do regente</h2><p>Informe seu nome e marque os grupos que você dirige. O cadastro fica salvo neste navegador, sem senha.</p><form id="form-conta"><label class="campo">Nome do regente<input name="nome" required maxlength="100" autocomplete="name" placeholder="Seu nome"></label><fieldset id="grupos-perfil"><legend>De quais grupos você é regente?</legend></fieldset><p id="conta-erro" role="status"></p><button class="primary" type="submit">Salvar cadastro</button><p><button id="cancelar-perfil" type="button" hidden>Cancelar</button></p></form></div><div id="conta-conteudo" hidden><div class="barra"><p id="conta-nome"></p><button id="editar-perfil" type="button">Alterar cadastro</button></div><section class="eventos-area" id="regente-eventos">
-<div class="secao">Programação especial</div><h2>Eventos</h2>
+<section class="card" id="regente"><div class="secao" id="regente-secao">Cadastro</div><div id="conta-entrada"><h2>Cadastro do regente</h2><p>Informe seu nome e marque os grupos que você dirige. O cadastro fica salvo neste navegador, sem senha.</p><form id="form-conta"><label class="campo">Nome do regente<input name="nome" required maxlength="100" autocomplete="name" placeholder="Seu nome"></label><fieldset id="grupos-perfil"><legend>De quais grupos você é regente?</legend></fieldset><p id="conta-erro" role="status"></p><button class="primary" type="submit">Salvar cadastro</button><p><button id="cancelar-perfil" type="button" hidden>Cancelar</button></p></form></div><div id="conta-conteudo" hidden><div class="barra"><p id="conta-nome"></p><button id="editar-perfil" type="button">Alterar cadastro</button></div>
+<nav class="regente-menu" aria-label="Funções do regente">
+<button type="button" id="regente-aba-eventos" aria-controls="regente-eventos" aria-pressed="true">📋 Eventos</button>
+<button type="button" id="regente-aba-enviar" aria-controls="regente-enviar" aria-pressed="false">🎵 Enviar louvor</button>
+<button type="button" id="regente-aba-envios" aria-controls="regente-envios" aria-pressed="false">📨 Meus envios</button>
+<button type="button" id="regente-aba-presencas" aria-controls="regente-presencas" aria-pressed="false">📅 Ensaios e confirmações</button>
+</nav>
+<section class="eventos-area regente-painel" id="regente-eventos" aria-labelledby="regente-titulo-eventos">
+<div class="secao">Programação especial</div><h2 id="regente-titulo-eventos">Eventos</h2>
 <details class="evento-editor" id="evento-editor"><summary>Criar evento</summary>
 <form id="form-evento">
 <label class="campo">Nome do evento<input name="nome" maxlength="150" placeholder="Ex.: Congresso de jovens" required></label>
@@ -31,7 +38,7 @@ const page = `<!doctype html>
 <button type="submit" class="primary">Salvar e enviar evento</button><p id="evento-aviso" role="status"></p>
 </form></details>
 <div id="meus-eventos" aria-live="polite"></div>
-</section><h2>Enviar um hino</h2><form id="form">
+</section><section class="regente-painel" id="regente-enviar" aria-labelledby="regente-titulo-enviar" hidden><h2 id="regente-titulo-enviar">Enviar um louvor</h2><form id="form">
 <label class="campo">Nome do grupo<select name="grupo" id="grupo" required><option value="">Selecione o grupo</option></select></label><label class="campo">Nome do hino<input name="hino" maxlength="150" placeholder="Digite o nome do hino" required></label>
 <div class="acoes"><button id="buscar-youtube" type="button">🔎 Buscar no YouTube</button></div><p>Pesquise pelo nome, escolha a versão e o título e link serão preenchidos automaticamente.</p>
 <label class="campo">Cantor ou canal do YouTube (pode corrigir)<input name="cantor" maxlength="150" placeholder="Artista da versão escolhida"></label>
@@ -39,9 +46,9 @@ const page = `<!doctype html>
 <label class="campo">Data do louvor<input name="data_louvor" type="date" min="0001-01-01" max="9999-12-31" required></label>
 <fieldset><legend>Como será tocado?</legend><label><input required type="radio" name="modo" value="vivo"> Ao vivo com os músicos</label><label><input required type="radio" name="modo" value="audio"> Áudio no computador</label></fieldset>
 <label class="campo">Tom e orientações (opcional)<textarea name="orientacoes" maxlength="1000" rows="3" placeholder="Ex.: Tom de Ré, começar pelo refrão"></textarea></label><br>
-<button class="primary" type="submit">Enviar para a mídia</button></form><hr><div class="barra"><h2>Meus envios</h2><button id="atualizar-envios" type="button">Atualizar status</button></div><p>Acompanhe quando a equipe de mídia confirmar o recebimento dos seus hinos.</p><div id="meus-envios" aria-live="polite"></div>
-<hr><section id="regente-presencas" class="presencas-area">
-<h2>📅 Ensaios e confirmações</h2><p>Marque ensaios e acompanhe quem confirmou presença nos ensaios e cultos.</p>
+<button class="primary" type="submit">Enviar para a mídia</button></form></section><section class="regente-painel" id="regente-envios" aria-labelledby="regente-titulo-envios" hidden><div class="barra"><h2 id="regente-titulo-envios">Meus envios</h2><button id="atualizar-envios" type="button">Atualizar status</button></div><p>Acompanhe quando a equipe de mídia confirmar o recebimento dos seus hinos.</p><div id="meus-envios" aria-live="polite"></div></section>
+<section id="regente-presencas" class="presencas-area regente-painel" aria-labelledby="regente-titulo-presencas" hidden>
+<h2 id="regente-titulo-presencas">📅 Ensaios e confirmações</h2><p>Marque ensaios e acompanhe quem confirmou presença nos ensaios e cultos.</p>
 <form id="form-ensaio">
 <label class="campo">Grupo do ensaio<select id="grupo-ensaio" required></select></label>
 <label class="campo">Dia do ensaio<input id="dia-ensaio" type="date" required></label>
@@ -455,6 +462,19 @@ function abrir(aba, senha = null) {
   if (aba === 'regente' && perfilAtual) {mostrarEnvios();carregarPresencasRegente();carregarEventos();}
 }
 el('aba-regente').onclick = () => abrir('regente');
+// A mesma conta de regente controla os quatro painéis, sem perder formulários ao navegar.
+const paineisRegente = ['eventos','enviar','envios','presencas'];
+function abrirPainelRegente(painel) {
+  if (!perfilAtual || !paineisRegente.includes(painel)) return;
+  for (const nome of paineisRegente) {
+    el('regente-'+nome).hidden = nome !== painel;
+    el('regente-aba-'+nome).setAttribute('aria-pressed', nome === painel);
+  }
+  if (painel === 'eventos') carregarEventos();
+  if (painel === 'envios') mostrarEnvios();
+  if (painel === 'presencas') carregarPresencasRegente();
+}
+for (const painel of paineisRegente) el('regente-aba-'+painel).onclick = () => abrirPainelRegente(painel);
 el('filtro-data').onchange = () => carregar();
 el('todas-datas').onclick = () => {el('filtro-data').value = ''; carregar();};
 el('atualizar').onclick = () => carregar();
@@ -706,6 +726,7 @@ el('form-grupo-adm').onsubmit=async evento=>{
 };
 function exibirPerfil() {
   revisaoConta++;
+  el('regente-secao').textContent = perfilAtual ? 'Área do regente' : 'Cadastro';
   el('conta-entrada').hidden = !!perfilAtual;
   el('conta-conteudo').hidden = !perfilAtual;
   el('cancelar-perfil').hidden = !perfilAtual;
@@ -715,6 +736,7 @@ function exibirPerfil() {
   if (perfilAtual) {mostrarEnvios();carregarPresencasRegente();carregarEventos();}
 }
 el('editar-perfil').onclick = () => {
+  el('regente-secao').textContent = 'Cadastro';
   el('conta-entrada').hidden = false; el('conta-conteudo').hidden = true;
   el('form-conta').elements.nome.value = perfilAtual.nome;
   desenharGruposCadastro(); el('conta-erro').textContent = '';

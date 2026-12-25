@@ -5,13 +5,33 @@ const page = `<!doctype html>
 .acoes .excluir{background:transparent;color:#ffb8b8;border-color:#915d6e}#youtube-resultados article{display:flex;gap:.85rem;align-items:flex-start}#youtube-resultados img{width:120px;max-width:34%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}#youtube-resultados .resultado-conteudo{flex:1;min-width:0}#youtube-resultados .resultado-conteudo p{margin:.3rem 0 .6rem}#youtube-resultados button{padding:.55rem .75rem}
 #plano-b-musicos{margin-top:1.25rem;padding:.8rem 1rem;border:1px solid #606c91;border-radius:14px;background:#151c31}#plano-b-musicos summary{cursor:pointer;color:#ffce82;font-weight:800;line-height:1.5;padding:.3rem 0}#plano-b-musicos[open] summary{margin-bottom:.5rem}#plano-b-musicos article{background:#1b233b}#adm-grupos{margin-top:1.5rem;padding-top:1.3rem;border-top:1px solid #606c91}#adm-grupos .item-grupo{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid #404967;padding:.7rem 0}#adm-grupos .item-grupo span{overflow-wrap:anywhere}#adm-grupos .excluir-grupo{background:transparent;border-color:#915d6e;color:#ffb8b8}
 .presencas-area{margin:1rem 0}.presencas-area article{padding:1rem}.presencas-area h3{margin:.35rem 0}.presencas-status{font-weight:700;color:#ffce82}.presencas-selecoes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}.presencas-selecoes button{flex:1;min-width:120px}.presencas-selecoes button[aria-pressed=true]{background:#ffce82;color:#221b15}.presencas-apoio{font-size:.9rem;color:#c4cae2}.presencas-detalhes{white-space:pre-wrap;overflow-wrap:anywhere}.presencas-grupos{display:flex;flex-wrap:wrap;gap:.65rem;padding:.65rem;border:1px solid #606c91;border-radius:10px;margin-top:.6rem}.presencas-grupos label{font-weight:normal}.presencas-resumo{margin:.3rem 0}.link-musicos{color:#ffce82;overflow-wrap:anywhere}
+.eventos-area{margin:1rem 0;padding:1rem 0;border-block:1px solid #404967}.evento-editor{padding:.8rem 1rem;border:1px solid #606c91;border-radius:14px;background:#151c31}.evento-editor>summary{cursor:pointer;color:#ffce82;font-weight:800;padding:.45rem 0}.evento-editor fieldset{display:block}.evento-musica{margin-top:.7rem;padding:.8rem;border:1px solid #404967;border-radius:12px}.evento-musica h4{margin:.1rem 0}.evento-musica .acoes button{padding:.55rem .75rem}.evento-agenda{margin:.8rem 0;padding:.7rem .85rem;border-left:3px solid #ffce82;background:#1b233b;border-radius:6px}.evento-agenda p{margin:.25rem 0}.evento-playlist{list-style:none;padding:0;margin:.65rem 0}.evento-playlist li{padding:.8rem 0;border-top:1px solid #404967}.evento-playlist .acoes button,.evento-playlist .acoes a{padding:.6rem .75rem;font-size:.9rem}.evento-playlist h4{margin:.1rem 0;overflow-wrap:anywhere}.evento-acoes{margin-top:1rem}.evento-status{font-size:.9rem}.evento-editor .primary{margin-top:1rem}
 #player,#confirmar-exclusao,#acesso,#busca-youtube-dialog{width:min(92vw,680px);max-height:90dvh;border:1px solid #606c91;border-radius:18px;background:#1b233b;color:#f7f4ec;padding:1rem}#player::backdrop,#confirmar-exclusao::backdrop,#acesso::backdrop,#busca-youtube-dialog::backdrop{background:#080c18cc}#player-video iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-top:1rem}
 #alertas-config{margin-bottom:1rem;padding:.8rem 1rem;border:1px solid #404967;border-radius:14px;background:#1b233b}#alertas-config p{font-size:.85rem;margin:.35rem 0 0}#alertas-config .acoes{margin-top:0}#alertas-config button{font-size:.9rem;padding:.65rem .8rem}#notificacoes-status{color:#d5e0ff}
 </style></head><body>
 <header><div><div class="marca">♫ &nbsp; Equipe do culto</div><h1>Ordem do Louvor</h1><p>O repertório da igreja em um só lugar.</p></div></header>
 <main><nav aria-label="Área de trabalho"><button id="aba-regente" aria-pressed="true">Regente</button><button id="aba-musicos" aria-pressed="false">Músicos</button><button id="aba-midia" aria-pressed="false">Mídia</button><button id="aba-adm" aria-pressed="false">ADM</button></nav>
 <div id="alertas-config"><div class="acoes"><button id="notificacoes-btn" type="button">🔔 Ativar notificações</button><button id="notificacoes-parar" type="button" hidden>Desativar neste celular</button></div><p id="notificacoes-status" role="status">Receba avisos dos louvores diretamente no seu celular.</p></div>
-<section class="card" id="regente"><div class="secao">Cadastro</div><div id="conta-entrada"><h2>Cadastro do regente</h2><p>Informe seu nome e marque os grupos que você dirige. O cadastro fica salvo neste navegador, sem senha.</p><form id="form-conta"><label class="campo">Nome do regente<input name="nome" required maxlength="100" autocomplete="name" placeholder="Seu nome"></label><fieldset id="grupos-perfil"><legend>De quais grupos você é regente?</legend></fieldset><p id="conta-erro" role="status"></p><button class="primary" type="submit">Salvar cadastro</button><p><button id="cancelar-perfil" type="button" hidden>Cancelar</button></p></form></div><div id="conta-conteudo" hidden><div class="barra"><p id="conta-nome"></p><button id="editar-perfil" type="button">Alterar cadastro</button></div><h2>Enviar um hino</h2><form id="form">
+<section class="card" id="regente"><div class="secao">Cadastro</div><div id="conta-entrada"><h2>Cadastro do regente</h2><p>Informe seu nome e marque os grupos que você dirige. O cadastro fica salvo neste navegador, sem senha.</p><form id="form-conta"><label class="campo">Nome do regente<input name="nome" required maxlength="100" autocomplete="name" placeholder="Seu nome"></label><fieldset id="grupos-perfil"><legend>De quais grupos você é regente?</legend></fieldset><p id="conta-erro" role="status"></p><button class="primary" type="submit">Salvar cadastro</button><p><button id="cancelar-perfil" type="button" hidden>Cancelar</button></p></form></div><div id="conta-conteudo" hidden><div class="barra"><p id="conta-nome"></p><button id="editar-perfil" type="button">Alterar cadastro</button></div><section class="eventos-area" id="regente-eventos">
+<div class="secao">Programação especial</div><h2>Eventos</h2>
+<details class="evento-editor" id="evento-editor"><summary>Criar evento</summary>
+<form id="form-evento">
+<label class="campo">Nome do evento<input name="nome" maxlength="150" placeholder="Ex.: Congresso de jovens" required></label>
+<label class="campo">Grupo<select name="grupo" id="evento-grupo" required></select></label>
+<label class="campo">Data do evento<input name="data" type="date" required></label>
+<fieldset><legend>Vai ter ensaio?</legend><label><input id="evento-tem-ensaio" type="checkbox"> Sim, marcar ensaio para os músicos</label>
+<div id="evento-ensaio-campos" hidden>
+<label class="campo">Dia do ensaio<input name="ensaio_data" type="date" disabled></label>
+<label class="campo">Horário do ensaio<input name="ensaio_horario" type="time" disabled></label>
+<label class="campo">Local do ensaio (opcional)<input name="ensaio_local" maxlength="160" disabled placeholder="Ex.: templo"></label>
+</div></fieldset>
+<h3>Playlist do evento</h3><p>Adicione os louvores na ordem em que serão tocados.</p>
+<div id="evento-playlist-editor"></div>
+<div class="acoes"><button id="evento-adicionar-hino" type="button">+ Adicionar louvor</button></div>
+<button type="submit" class="primary">Salvar e enviar evento</button><p id="evento-aviso" role="status"></p>
+</form></details>
+<div id="meus-eventos" aria-live="polite"></div>
+</section><h2>Enviar um hino</h2><form id="form">
 <label class="campo">Nome do grupo<select name="grupo" id="grupo" required><option value="">Selecione o grupo</option></select></label><label class="campo">Nome do hino<input name="hino" maxlength="150" placeholder="Digite o nome do hino" required></label>
 <div class="acoes"><button id="buscar-youtube" type="button">🔎 Buscar no YouTube</button></div><p>Pesquise pelo nome, escolha a versão e o título e link serão preenchidos automaticamente.</p>
 <label class="campo">Cantor ou canal do YouTube (pode corrigir)<input name="cantor" maxlength="150" placeholder="Artista da versão escolhida"></label>
@@ -47,7 +67,7 @@ const page = `<!doctype html>
 <p class="presencas-apoio">Escolha uma opção para cada ensaio ou culto. Você pode alterar a resposta depois.</p>
 <div id="lista-compromissos-musico" aria-live="polite"></div>
 </div></section>
-<section class="card" id="midia" hidden><div class="secao" id="secao-lista">Equipe de mídia</div><div class="barra"><h2 id="titulo-lista">Hinos recebidos</h2><button id="atualizar">Atualizar</button></div><label class="campo">Data do culto<input id="filtro-data" type="date"></label><p><button id="todas-datas">Próximos cultos</button></p><div id="fila"></div>
+<section class="card" id="midia" hidden><div class="secao" id="secao-lista">Equipe de mídia</div><div class="barra"><h2 id="titulo-lista">Hinos recebidos</h2><button id="atualizar">Atualizar</button></div><label class="campo">Data do culto<input id="filtro-data" type="date"></label><p><button id="todas-datas">Próximos cultos</button></p><section class="eventos-area"><div class="secao">Programação especial</div><h2>Eventos</h2><div id="lista-eventos" aria-live="polite"></div></section><div id="fila"></div>
 <section id="adm-grupos" hidden><h2>⚙️ Gerenciar grupos</h2>
 <p>Somente o ADM pode adicionar ou apagar grupos. Ao apagar, o grupo deixa de aparecer nos novos cadastros, mas os hinos já enviados são preservados.</p>
 <form id="form-grupo-adm">
@@ -88,9 +108,12 @@ const form = el('form');
 const buscaYouTube = el('busca-youtube-dialog');
 const resultadosYouTube = el('youtube-resultados');
 let consultaYouTube = 0;
-el('buscar-youtube').onclick = async () => {
-  const consulta = form.elements.hino.value.trim();
-  if (consulta.length < 2) { form.elements.hino.focus(); aviso.textContent = 'Digite ao menos 2 letras do nome do hino.'; return; }
+function pesquisarYouTube(campos, status) {
+  const consulta = campos.hino.value.trim();
+  if (consulta.length < 2) { campos.hino.focus(); status.textContent = 'Digite ao menos 2 letras do nome do hino.'; return; }
+  return carregarBuscaYouTube(consulta, campos, status);
+}
+async function carregarBuscaYouTube(consulta, campos, status) {
   const pedido = ++consultaYouTube;
   resultadosYouTube.replaceChildren();
   add(resultadosYouTube,'p','Buscando vídeos…');
@@ -111,11 +134,11 @@ el('buscar-youtube').onclick = async () => {
       const selecionar = add(corpo,'button','Selecionar este vídeo');
       selecionar.type = 'button';
       selecionar.onclick = () => {
-        form.elements.hino.value = video.titulo.slice(0,150);
-        form.elements.cantor.value = video.canal.slice(0,150);
-        form.elements.youtube.value = 'https://www.youtube.com/watch?v=' + video.id;
+        campos.hino.value = video.titulo.slice(0,150);
+        campos.cantor.value = video.canal.slice(0,150);
+        campos.youtube.value = 'https://www.youtube.com/watch?v=' + video.id;
         buscaYouTube.close();
-        aviso.textContent = 'Vídeo selecionado! Confira o cantor e complete os outros campos.';
+        status.textContent = 'Vídeo selecionado! Confira o cantor e complete os outros campos.';
       };
       card.prepend(foto);
     }
@@ -125,7 +148,8 @@ el('buscar-youtube').onclick = async () => {
     add(resultadosYouTube,'p',erro.message);
     add(resultadosYouTube,'p','Você pode continuar colando o link do YouTube manualmente.');
   }
-};
+}
+el('buscar-youtube').onclick = () => pesquisarYouTube(form.elements, aviso);
 // Inscrição voluntária nas notificações push; nenhum aviso é pedido sem toque do usuário.
 function decodificarChavePush(chave) {
   const base64 = chave.replace(/-/g,'+').replace(/_/g,'/');
@@ -310,6 +334,7 @@ function add(parent, tag, message, className) {
 async function carregar(silencioso = false) {
   if (senhaAcesso === null && abaAtual !== 'musicos') return;
   const pedido = ++revisao;
+  carregarEventos(silencioso);
   try {
     const hinos = await api((abaAtual === 'musicos' ? '/api/musicos' : '/api/hinos') + (el('filtro-data').value ? '?data=' + encodeURIComponent(el('filtro-data').value) : ''), abaAtual === 'musicos' ? {} : {headers:{'X-Repertorio-Senha':senhaAcesso}});
     if (pedido !== revisao || midia.hidden) return;
@@ -419,21 +444,24 @@ function abrir(aba, senha = null) {
   }
   el('fila').replaceChildren();
   delete el('fila').dataset.atual;
+  el('lista-eventos').replaceChildren();
+  delete el('lista-eventos').dataset.atual;
+  revisaoEventos++;
   aviso.textContent = '';
   if (!midia.hidden) carregar();
   if (aba === 'adm') carregarAdminGrupos();
   if (aba === 'musicos') carregarGrupos().then(() => carregarCompromissosMusicos());
   else if (aba === 'regente') carregarGrupos();
-  if (aba === 'regente' && perfilAtual) {mostrarEnvios();carregarPresencasRegente();}
+  if (aba === 'regente' && perfilAtual) {mostrarEnvios();carregarPresencasRegente();carregarEventos();}
 }
 el('aba-regente').onclick = () => abrir('regente');
 el('filtro-data').onchange = () => carregar();
 el('todas-datas').onclick = () => {el('filtro-data').value = ''; carregar();};
 el('atualizar').onclick = () => carregar();
 setInterval(() => {if (!midia.hidden && !document.hidden) carregar(true);},15000);
-setInterval(() => {if (el('regente').hidden === false && !document.hidden && perfilAtual) mostrarEnvios();},15000);
+setInterval(() => {if (el('regente').hidden === false && !document.hidden && perfilAtual) {mostrarEnvios();carregarEventos(true);}},15000);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !el('regente').hidden && perfilAtual) mostrarEnvios();
+  if (!document.hidden && !el('regente').hidden && perfilAtual) {mostrarEnvios();carregarEventos(true);}
 });
 el('atualizar-envios').onclick = () => mostrarEnvios();
 form.onsubmit = async event => {
@@ -482,7 +510,8 @@ function desenharCompromissosMusico(dados) {
   for (const evento of compromissos) {
     const card=add(area,'article','');
     add(card,'div',evento.tipo === 'ensaio' ? '🎼 Ensaio' : '⛪ Culto','secao');
-    add(card,'h3',evento.grupo);
+    add(card,'h3',evento.evento_nome || evento.grupo);
+    if (evento.evento_nome) add(card,'p',evento.grupo,'grupo');
     add(card,'p',dataCurta(evento.data)+(evento.horario ? ' às '+evento.horario : ''),'grupo');
     if (evento.local) add(card,'p','Local: '+evento.local,'grupo');
     if (evento.observacoes) add(card,'p',evento.observacoes,'presencas-detalhes');
@@ -558,7 +587,8 @@ async function carregarPresencasRegente() {
     for (const evento of eventos) {
       const card=add(area,'article','');
       add(card,'div',evento.tipo==='ensaio'?'🎼 Ensaio':'⛪ Culto','secao');
-      add(card,'h3',evento.grupo+' — '+dataCurta(evento.data)+(evento.horario?' às '+evento.horario:''));
+      add(card,'h3',(evento.evento_nome || evento.grupo)+' — '+dataCurta(evento.data)+(evento.horario?' às '+evento.horario:''));
+      if (evento.evento_nome) add(card,'p',evento.grupo,'grupo');
       if(evento.local)add(card,'p','Local: '+evento.local,'grupo');
       if(evento.observacoes)add(card,'p',evento.observacoes,'presencas-detalhes');
       const confirmacoes=evento.confirmacoes||[];
@@ -606,6 +636,12 @@ function preencherGrupoHino(selecionado = '') {
   ensaioSelect.replaceChildren();
   const escolha = add(ensaioSelect,'option','Escolha um grupo'); escolha.value = '';
   for (const grupo of grupos) {const opcao = add(ensaioSelect,'option',grupo); opcao.value=grupo;}
+  const eventoSelect = el('evento-grupo');
+  const grupoEvento = eventoSelect.value;
+  eventoSelect.replaceChildren();
+  add(eventoSelect,'option','Escolha um grupo').value = '';
+  for (const grupo of grupos) add(eventoSelect,'option',grupo).value = grupo;
+  eventoSelect.value = grupos.includes(grupoEvento) ? grupoEvento : grupos.length === 1 ? grupos[0] : '';
 }
 function desenharGruposCadastro(selecionados = perfilAtual?.grupos || []) {
   const campo = el('grupos-perfil'); campo.replaceChildren();
@@ -676,7 +712,7 @@ function exibirPerfil() {
   el('conta-nome').textContent = perfilAtual ? 'Regente: ' + perfilAtual.nome : '';
   el('form-conta').elements.nome.value = perfilAtual?.nome || '';
   preencherGrupoHino(); desenharGruposCadastro();
-  if (perfilAtual) {mostrarEnvios();carregarPresencasRegente();}
+  if (perfilAtual) {mostrarEnvios();carregarPresencasRegente();carregarEventos();}
 }
 el('editar-perfil').onclick = () => {
   el('conta-entrada').hidden = false; el('conta-conteudo').hidden = true;
@@ -726,6 +762,171 @@ async function mostrarEnvios() {
     }
   } catch (erro) {delete lista.dataset.atual; lista.replaceChildren(); add(lista,'p',erro.message);}
 }
+const formEvento = el('form-evento');
+const playlistEditor = el('evento-playlist-editor');
+const MAX_LOUVORES_EVENTO = 30;
+let revisaoEventos = 0;
+
+function atualizarEditorEvento() {
+  const musicas = [...playlistEditor.children];
+  musicas.forEach((musica, indice) => {
+    musica.querySelector('h4').textContent = 'Louvor ' + (indice + 1);
+    musica.querySelector('.evento-remover').disabled = musicas.length === 1;
+    musica.querySelector('.evento-subir').disabled = indice === 0;
+    musica.querySelector('.evento-descer').disabled = indice === musicas.length - 1;
+  });
+  el('evento-adicionar-hino').disabled = musicas.length >= MAX_LOUVORES_EVENTO;
+}
+function adicionarLouvorEvento() {
+  if (playlistEditor.children.length >= MAX_LOUVORES_EVENTO) return;
+  const musica = add(playlistEditor,'div','','evento-musica');
+  // Estrutura fixa; os textos fornecidos pelos usuários são atribuídos via value/textContent.
+  musica.innerHTML = '<h4></h4><label class="campo">Nome do hino<input name="hino" required maxlength="150"></label>' +
+    '<div class="acoes"><button type="button" class="evento-buscar">Buscar no YouTube</button></div>' +
+    '<label class="campo">Cantor (opcional)<input name="cantor" maxlength="150"></label>' +
+    '<label class="campo">Link do YouTube<input name="youtube" type="url" required maxlength="2048"></label>' +
+    '<label class="campo">Como será tocado?<select name="modo"><option value="vivo">Ao vivo com os músicos</option><option value="audio">Áudio no computador</option></select></label>' +
+    '<label class="campo">Tom e orientações (opcional)<textarea name="orientacoes" rows="2" maxlength="1000"></textarea></label>' +
+    '<div class="acoes"><button type="button" class="evento-subir">↑ Subir</button><button type="button" class="evento-descer">↓ Descer</button><button type="button" class="evento-remover excluir">Remover</button></div>';
+  musica.querySelector('.evento-buscar').onclick = () => pesquisarYouTube(
+    Object.fromEntries(['hino','cantor','youtube'].map(nome => [nome,musica.querySelector('[name="'+nome+'"]')])),el('evento-aviso'));
+  musica.querySelector('.evento-remover').onclick = () => {musica.remove();atualizarEditorEvento();};
+  musica.querySelector('.evento-subir').onclick = () => {
+    if (musica.previousElementSibling) playlistEditor.insertBefore(musica,musica.previousElementSibling);
+    atualizarEditorEvento();
+  };
+  musica.querySelector('.evento-descer').onclick = () => {
+    if (musica.nextElementSibling) playlistEditor.insertBefore(musica.nextElementSibling,musica);
+    atualizarEditorEvento();
+  };
+  atualizarEditorEvento();
+}
+function atualizarEnsaioEvento() {
+  const ativo = el('evento-tem-ensaio').checked;
+  el('evento-ensaio-campos').hidden = !ativo;
+  for (const campo of el('evento-ensaio-campos').querySelectorAll('input')) {
+    campo.disabled = !ativo;
+    campo.required = ativo && campo.name !== 'ensaio_local';
+  }
+  formEvento.elements.ensaio_data.max = formEvento.elements.data.value;
+}
+el('evento-tem-ensaio').onchange = atualizarEnsaioEvento;
+formEvento.elements.data.onchange = atualizarEnsaioEvento;
+el('evento-adicionar-hino').onclick = adicionarLouvorEvento;
+adicionarLouvorEvento();
+formEvento.onsubmit = async event => {
+  event.preventDefault();
+  const botao = formEvento.querySelector('button[type=submit]');
+  const status = el('evento-aviso');
+  if (botao.disabled) return;
+  const campos = formEvento.elements;
+  const dados = {
+    nome:campos.nome.value,grupo:campos.grupo.value,data:campos.data.value,
+    ensaio:el('evento-tem-ensaio').checked ? {
+      data:campos.ensaio_data.value,horario:campos.ensaio_horario.value,local:campos.ensaio_local.value
+    } : null,
+    louvores:[...playlistEditor.children].map(musica => Object.fromEntries(
+      [...musica.querySelectorAll('input,select,textarea')].map(campo => [campo.name,campo.value])
+    ))
+  };
+  botao.disabled = true;
+  status.textContent = 'Salvando evento…';
+  try {
+    await api('/api/eventos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+    formEvento.reset();
+    playlistEditor.replaceChildren();
+    adicionarLouvorEvento();
+    atualizarEnsaioEvento();
+    preencherGrupoHino();
+    status.textContent = 'Evento enviado para os músicos e a mídia.';
+    await Promise.all([carregarEventos(),carregarPresencasRegente()]);
+  } catch (erro) {status.textContent = erro.message;}
+  finally {botao.disabled = false;}
+};
+
+function desenharEvento(destino, evento, aba) {
+  const card = add(destino,'article','','evento-card');
+  add(card,'div','Evento • ' + evento.grupo,'secao');
+  add(card,'h3',evento.nome);
+  add(card,'p','Regente: ' + (evento.regente_nome || 'Não informado'),'grupo');
+  add(card,'p','Data do evento: ' + dataCurta(evento.data),'grupo');
+  const agenda = add(card,'div','','evento-agenda');
+  if (evento.ensaio) {
+    add(agenda,'strong','Ensaio marcado');
+    add(agenda,'p',dataCurta(evento.ensaio.data) + ' às ' + evento.ensaio.horario);
+    if (evento.ensaio.local) add(agenda,'p','Local: ' + evento.ensaio.local);
+  } else add(agenda,'strong','Sem ensaio programado');
+  add(card,'h4','Playlist • ' + evento.louvores.length + (evento.louvores.length === 1 ? ' louvor' : ' louvores'));
+  const lista = add(card,'ol','','evento-playlist');
+  for (const hino of evento.louvores) {
+    const item = add(lista,'li','');
+    add(item,'h4',hino.posicao + '. ' + hino.hino);
+    add(item,'p',modo[hino.modo] + (hino.cantor ? ' • ' + hino.cantor : ''),'grupo');
+    if (hino.orientacoes) add(item,'p','Tom e orientações: ' + hino.orientacoes,'orientacoes');
+    const acoes = add(item,'div','','acoes');
+    const tocar = add(acoes,'button','Tocar hino');
+    tocar.onclick = () => abrirVideo(hino);
+    const youtube = add(acoes,'a','Abrir no YouTube','cifra');
+    youtube.href = hino.youtube;
+    youtube.target = '_blank';youtube.rel = 'noopener noreferrer';
+    const cifra = add(acoes,'a',aba === 'midia' ? 'Buscar letra' : 'Buscar cifra','cifra');
+    const busca = new URL('https://www.bing.com/search');
+    busca.searchParams.set('q',hino.hino + ' ' + (hino.cantor || '') + (aba === 'midia' ? ' letra' : ' cifra'));
+    cifra.href = busca.href;cifra.target = '_blank';cifra.rel = 'noopener noreferrer';
+    if (hino.recebido) add(item,'p','✓ Confirmado pela mídia','status evento-status');
+    else if (aba === 'regente') add(item,'p','Aguardando confirmação da mídia','status-pendente evento-status');
+    else if (aba !== 'musicos') {
+      const confirmar = add(acoes,'button','Confirmar recebimento');
+      confirmar.onclick = async () => {
+        confirmar.disabled = true;
+        try {
+          await api('/api/eventos/' + evento.id + '/hinos/' + hino.posicao + '/recebido',{
+            method:'POST',headers:{'X-Repertorio-Senha':senhaAcesso}
+          });
+          await carregarEventos();
+        } catch (erro) {aviso.textContent = erro.message;confirmar.disabled = false;}
+      };
+    }
+  }
+  if (aba === 'regente' || aba === 'adm') {
+    const excluir = add(card,'button','Excluir evento','excluir evento-acoes');
+    excluir.onclick = async () => {
+      if (!confirm('Excluir o evento “' + evento.nome + '” e sua playlist e ensaio?')) return;
+      excluir.disabled = true;
+      try {
+        await api('/api/eventos/' + evento.id,{method:'DELETE',headers:aba === 'adm' ? {'X-Repertorio-Senha':senhaAcesso} : {}});
+        await carregarEventos();
+        if (aba === 'regente') await carregarPresencasRegente();
+      } catch (erro) {aviso.textContent = erro.message;excluir.disabled = false;}
+    };
+  }
+}
+async function carregarEventos(silencioso = false) {
+  const aba = abaAtual;
+  if (aba === 'regente' && !perfilAtual) return;
+  if (['midia','adm'].includes(aba) && senhaAcesso === null) return;
+  const pedido = ++revisaoEventos;
+  const area = el(aba === 'regente' ? 'meus-eventos' : 'lista-eventos');
+  const filtro = el('filtro-data').value;
+  const caminho = aba === 'regente' ? '/api/regente/eventos' : aba === 'musicos' ? '/api/musicos/eventos' : '/api/eventos';
+  try {
+    const eventos = await api(caminho + (aba !== 'regente' && filtro ? '?data=' + encodeURIComponent(filtro) : ''),
+      ['midia','adm'].includes(aba) ? {headers:{'X-Repertorio-Senha':senhaAcesso}} : {});
+    if (pedido !== revisaoEventos || aba !== abaAtual) return;
+    const atual = JSON.stringify(eventos);
+    if (area.dataset.atual === atual) return;
+    area.replaceChildren();
+    if (!eventos.length) add(area,'p',aba === 'regente' ? 'Nenhum evento criado por você.' : 'Nenhum evento programado neste período.','vazio');
+    for (const evento of eventos) desenharEvento(area,evento,aba);
+    area.dataset.atual = atual;
+  } catch (erro) {
+    if (pedido !== revisaoEventos || aba !== abaAtual || silencioso) return;
+    delete area.dataset.atual;
+    area.replaceChildren();
+    add(area,'p',erro.message,'vazio');
+  }
+}
+
 async function iniciarPerfil() {
   await carregarGrupos();
   perfilAtual = await api('/api/perfil'); exibirPerfil();
@@ -991,6 +1192,124 @@ async function pushAvisar(env,papel,perfilId='') {
 }
 
 
+// Cada evento tem sua própria playlist e agenda. As tabelas são criadas
+// de forma aditiva, como as demais tabelas de presença do aplicativo.
+async function prepararEventos(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS eventos_louvor (id TEXT PRIMARY KEY, regente_id TEXT NOT NULL, nome TEXT NOT NULL, grupo TEXT NOT NULL, data TEXT NOT NULL, ensaio_data TEXT, ensaio_horario TEXT, ensaio_local TEXT NOT NULL DEFAULT '')").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS eventos_louvores (evento_id TEXT NOT NULL REFERENCES eventos_louvor(id) ON DELETE CASCADE, posicao INTEGER NOT NULL, hino TEXT NOT NULL, cantor TEXT NOT NULL DEFAULT '', youtube TEXT NOT NULL, modo TEXT NOT NULL CHECK(modo IN ('vivo','audio')), orientacoes TEXT NOT NULL DEFAULT '', recebido INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(evento_id,posicao))").run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS eventos_louvor_data_idx ON eventos_louvor(data)').run();
+}
+function textoEvento(valor) {
+  return typeof valor === 'string' ? valor.trim() : '';
+}
+function validarLouvorEvento(dados) {
+  const hino = textoEvento(dados?.hino);
+  const cantor = textoEvento(dados?.cantor);
+  const orientacoes = textoEvento(dados?.orientacoes);
+  const youtube = typeof dados?.youtube === 'string' && dados.youtube.length <= 2048 ? youtubeVideo(dados.youtube) : null;
+  if (!hino || hino.length > 150 || cantor.length > 150 || orientacoes.length > 1000 ||
+      !youtube || !['vivo','audio'].includes(dados?.modo)) return null;
+  return {hino,cantor,orientacoes,youtube,modo:dados.modo};
+}
+async function criarEvento(request,env,ctx) {
+  const regente = await obterConta(request,env);
+  if (!regente) return json({erro:'Cadastre-se como regente para criar eventos.'},401);
+  const dados = await request.json().catch(()=>null);
+  const nome = textoEvento(dados?.nome);
+  const grupo = textoEvento(dados?.grupo);
+  const data = dados?.data;
+  if (!nome || nome.length > 150 || !regente.grupos.includes(grupo) || !(await grupoAtivo(env,grupo)) ||
+      !dataValida(data) || data < hoje()) return json({erro:'Informe o nome, um grupo ativo do seu cadastro e uma data válida para o evento.'},400);
+  if (!Array.isArray(dados?.louvores) || dados.louvores.length < 1 || dados.louvores.length > 30)
+    return json({erro:'Adicione de 1 a 30 louvores à playlist.'},400);
+  const louvores = dados.louvores.map(validarLouvorEvento);
+  if (louvores.some(louvor => !louvor)) return json({erro:'Confira o nome, o link do YouTube, o modo e as orientações de cada louvor.'},400);
+  const ensaio = dados.ensaio;
+  if (ensaio != null && (!dataValida(ensaio?.data) || ensaio.data < hoje() || ensaio.data > data ||
+      typeof ensaio.horario !== 'string' || !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(ensaio.horario) ||
+      textoEvento(ensaio.local).length > 160))
+    return json({erro:'Marque o ensaio com data e horário válidos, até o dia do evento.'},400);
+  await prepararEventos(env);
+  const id = crypto.randomUUID();
+  // A programação e todos os louvores são gravados na mesma transação D1.
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO eventos_louvor (id,regente_id,nome,grupo,data,ensaio_data,ensaio_horario,ensaio_local) VALUES (?,?,?,?,?,?,?,?)')
+      .bind(id,regente.id,nome,grupo,data,ensaio?.data ?? null,ensaio?.horario ?? null,textoEvento(ensaio?.local)),
+    ...louvores.map((hino,indice) => env.DB.prepare(
+      'INSERT INTO eventos_louvores (evento_id,posicao,hino,cantor,youtube,modo,orientacoes) VALUES (?,?,?,?,?,?,?)'
+    ).bind(id,indice+1,hino.hino,hino.cantor,hino.youtube,hino.modo,hino.orientacoes))
+  ]);
+  if (ctx?.waitUntil) ctx.waitUntil(Promise.allSettled([pushAvisar(env,'midia'),pushAvisar(env,'musicos')]));
+  return json({ok:true,id},201);
+}
+async function listarEventos(request,env,aba) {
+  let condicao, valor;
+  if (aba === 'regente') {
+    const regente = await obterConta(request,env);
+    if (!regente) return json({erro:'Cadastre-se para consultar seus eventos.'},401);
+    condicao = 'e.regente_id = ?';valor = regente.id;
+  } else {
+    if (aba === 'midia') {
+      const erro = verificarSenha(request.headers.get('X-Repertorio-Senha'),env);
+      if (erro) return erro;
+    }
+    const data = new URL(request.url).searchParams.get('data');
+    if (data !== null && !dataValida(data)) return json({erro:'Data inválida.'},400);
+    condicao = data ? 'e.data = ?' : 'e.data >= ?';valor = data || hoje();
+  }
+  await prepararEventos(env);
+  const {results} = await env.DB.prepare(
+    'SELECT e.id,e.nome,e.grupo,e.data,e.ensaio_data,e.ensaio_horario,e.ensaio_local,p.nome AS regente_nome,' +
+    ' l.posicao,l.hino,l.cantor,l.youtube,l.modo,l.orientacoes,l.recebido FROM eventos_louvor e' +
+    ' LEFT JOIN perfis p ON p.id=e.regente_id LEFT JOIN eventos_louvores l ON l.evento_id=e.id' +
+    ' WHERE ' + condicao + ' ORDER BY e.data,e.id,l.posicao'
+  ).bind(valor).all();
+  const eventos = new Map();
+  for (const linha of results) {
+    if (!eventos.has(linha.id)) eventos.set(linha.id,{
+      id:linha.id,nome:linha.nome,grupo:linha.grupo,data:linha.data,regente_nome:linha.regente_nome,
+      ensaio:linha.ensaio_data ? {data:linha.ensaio_data,horario:linha.ensaio_horario,local:linha.ensaio_local} : null,
+      louvores:[]
+    });
+    if (linha.posicao != null) eventos.get(linha.id).louvores.push({
+      posicao:linha.posicao,hino:linha.hino,cantor:linha.cantor,youtube:linha.youtube,modo:linha.modo,
+      orientacoes:linha.orientacoes,recebido:linha.recebido
+    });
+  }
+  return json([...eventos.values()]);
+}
+async function excluirEvento(request,env,id) {
+  const senha = request.headers.get('X-Repertorio-Senha');
+  const regente = senha === null ? await obterConta(request,env) : null;
+  if (senha !== null) {
+    const erro = verificarSenha(senha,env);
+    if (erro) return erro;
+  } else if (!regente) return json({erro:'Cadastre-se como regente para excluir eventos.'},401);
+  await prepararEventos(env);
+  await prepararPresencas(env);
+  const evento = await env.DB.prepare('SELECT regente_id FROM eventos_louvor WHERE id = ?').bind(id).first();
+  if (!evento || (regente && evento.regente_id !== regente.id)) return json({erro:'Evento não encontrado neste cadastro.'},404);
+  const [resultado] = await env.DB.batch([
+    env.DB.prepare('DELETE FROM eventos_louvor WHERE id = ?').bind(id),
+    env.DB.prepare("DELETE FROM presencas_musicos WHERE referencia = ? AND tipo IN ('ensaio','culto')").bind('evento:'+id)
+  ]);
+  return resultado.meta.changes ? json({ok:true}) : json({erro:'Evento não encontrado.'},404);
+}
+async function confirmarLouvorEvento(request,env,ctx,id,posicao) {
+  const erro = verificarSenha(request.headers.get('X-Repertorio-Senha'),env);
+  if (erro) return erro;
+  await prepararEventos(env);
+  const anterior = await env.DB.prepare(
+    'SELECT e.regente_id,l.recebido FROM eventos_louvores l JOIN eventos_louvor e ON e.id=l.evento_id WHERE l.evento_id = ? AND l.posicao = ?'
+  ).bind(id,posicao).first();
+  if (!anterior) return json({erro:'Louvor não encontrado neste evento.'},404);
+  const resultado = await env.DB.prepare('UPDATE eventos_louvores SET recebido = 1 WHERE evento_id = ? AND posicao = ?')
+    .bind(id,posicao).run();
+  if (resultado.meta.changes && !anterior.recebido && ctx?.waitUntil)
+    ctx.waitUntil(pushAvisar(env,'regente',anterior.regente_id));
+  return resultado.meta.changes ? json({ok:true}) : json({erro:'Louvor não encontrado neste evento.'},404);
+}
+
 const COOKIE_MUSICO = '__Host-louvor_musico';
 async function prepararPresencas(env) {
   // Tabelas novas e independentes. Não modifica nem apaga os hinos já cadastrados.
@@ -1036,15 +1355,26 @@ async function rotaMusicoPerfil(request,env) {
 }
 async function compromissosFuturos(env) {
   await prepararPresencas(env);
+  await prepararEventos(env);
   const hojeLocal=hoje();
-  const [ensaios, cultos]=await Promise.all([
+  const [ensaios, cultos, programacao]=await Promise.all([
     env.DB.prepare('SELECT id,grupo,data,horario,local,observacoes,regente_id FROM ensaios WHERE data >= ? ORDER BY data,horario,id').bind(hojeLocal).all(),
-    env.DB.prepare("SELECT DISTINCT grupo,data_louvor FROM hinos WHERE data_louvor >= ? AND modo = 'vivo' ORDER BY data_louvor,grupo").bind(hojeLocal).all()
+    env.DB.prepare("SELECT DISTINCT grupo,data_louvor FROM hinos WHERE data_louvor >= ? AND modo = 'vivo' ORDER BY data_louvor,grupo").bind(hojeLocal).all(),
+    env.DB.prepare("SELECT e.*, EXISTS(SELECT 1 FROM eventos_louvores l WHERE l.evento_id=e.id AND l.modo='vivo') AS ao_vivo FROM eventos_louvor e WHERE e.data >= ? OR e.ensaio_data >= ?").bind(hojeLocal,hojeLocal).all()
   ]);
   const eventos=[
     ...ensaios.results.map(e=>({tipo:'ensaio',referencia:String(e.id),grupo:e.grupo,data:e.data,horario:e.horario,local:e.local,observacoes:e.observacoes,regente_id:e.regente_id})),
     ...cultos.results.map(e=>({tipo:'culto',referencia:e.data_louvor+'|'+e.grupo,grupo:e.grupo,data:e.data_louvor,horario:'',local:'',observacoes:''}))
   ];
+  for (const evento of programacao.results) {
+    const comum = {referencia:'evento:'+evento.id,grupo:evento.grupo,evento_nome:evento.nome,regente_id:evento.regente_id,observacoes:''};
+    if (evento.ensaio_data && evento.ensaio_data >= hojeLocal) eventos.push({
+      ...comum,tipo:'ensaio',data:evento.ensaio_data,horario:evento.ensaio_horario,local:evento.ensaio_local
+    });
+    if (evento.ao_vivo && evento.data >= hojeLocal) eventos.push({
+      ...comum,tipo:'culto',data:evento.data,horario:'',local:''
+    });
+  }
   eventos.sort((a,b)=>a.data.localeCompare(b.data)||a.horario.localeCompare(b.horario)||a.grupo.localeCompare(b.grupo));
   return eventos;
 }
@@ -1057,7 +1387,7 @@ async function rotaCompromissosMusico(request,env) {
   ]);
   const status=new Map(registros.results.map(r=>[r.tipo+'|'+r.referencia,r.status]));
   return json({compromissos:eventos.filter(e=>musico.grupos.includes(e.grupo)).map(e=>({
-    tipo:e.tipo,referencia:e.referencia,grupo:e.grupo,data:e.data,horario:e.horario,local:e.local,observacoes:e.observacoes,
+    tipo:e.tipo,referencia:e.referencia,grupo:e.grupo,data:e.data,horario:e.horario,local:e.local,observacoes:e.observacoes,evento_nome:e.evento_nome,
     confirmacao:status.get(e.tipo+'|'+e.referencia)||null
   }))});
 }
@@ -1067,8 +1397,21 @@ async function rotaConfirmarMusico(request,env,ctx) {
   const dados=await request.json().catch(()=>null);
   if(!['ensaio','culto'].includes(dados?.tipo)||!['sim','nao'].includes(dados?.status)||typeof dados?.referencia!=='string'||dados.referencia.length>160)
     return json({erro:'Confirmação inválida.'},400);
-  let grupo, regentes=[];
-  if(dados.tipo==='ensaio') {
+  let grupo, regentes=[], eventoId=null;
+  if (dados.referencia.startsWith('evento:')) {
+    const id = dados.referencia.slice('evento:'.length);
+    if (!/^[0-9a-f-]{36}$/.test(id)) return json({erro:'Evento inválido.'},400);
+    await prepararEventos(env);
+    const evento = await env.DB.prepare(
+      "SELECT e.*, EXISTS(SELECT 1 FROM eventos_louvores l WHERE l.evento_id=e.id AND l.modo='vivo') AS ao_vivo FROM eventos_louvor e WHERE e.id = ?"
+    ).bind(id).first();
+    const data = dados.tipo === 'ensaio' ? evento?.ensaio_data : evento?.data;
+    if (!data || data < hoje() || (dados.tipo === 'culto' && !evento.ao_vivo))
+      return json({erro:'Esse compromisso não está mais disponível.'},404);
+    grupo = evento.grupo;
+    regentes = [evento.regente_id];
+    eventoId = id;
+  } else if(dados.tipo==='ensaio') {
     if(!/^[1-9][0-9]*$/.test(dados.referencia)||!Number.isSafeInteger(Number(dados.referencia)))return json({erro:'Ensaio inválido.'},400);
     const ensaio=await env.DB.prepare('SELECT grupo,data,regente_id FROM ensaios WHERE id = ?').bind(Number(dados.referencia)).first();
     if(!ensaio||ensaio.data<hoje())return json({erro:'Esse ensaio não está mais disponível.'},404);
@@ -1084,8 +1427,13 @@ async function rotaConfirmarMusico(request,env,ctx) {
   }
   if(!musico.grupos.includes(grupo))return json({erro:'Esse evento não pertence aos seus grupos.'},403);
   const anterior=await env.DB.prepare('SELECT status FROM presencas_musicos WHERE musico_id = ? AND tipo = ? AND referencia = ?').bind(musico.id,dados.tipo,dados.referencia).first();
-  await env.DB.prepare('INSERT INTO presencas_musicos (musico_id,tipo,referencia,status,atualizado) VALUES (?,?,?,?,?) ON CONFLICT(musico_id,tipo,referencia) DO UPDATE SET status=excluded.status,atualizado=excluded.atualizado')
-    .bind(musico.id,dados.tipo,dados.referencia,dados.status,Date.now()).run();
+  const valores = [musico.id,dados.tipo,dados.referencia,dados.status,Date.now()];
+  const upsert = ' ON CONFLICT(musico_id,tipo,referencia) DO UPDATE SET status=excluded.status,atualizado=excluded.atualizado';
+  const comando = eventoId
+    ? env.DB.prepare('INSERT INTO presencas_musicos (musico_id,tipo,referencia,status,atualizado) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM eventos_louvor WHERE id = ?)' + upsert).bind(...valores,eventoId)
+    : env.DB.prepare('INSERT INTO presencas_musicos (musico_id,tipo,referencia,status,atualizado) VALUES (?,?,?,?,?)' + upsert).bind(...valores);
+  const gravacao = await comando.run();
+  if (eventoId && !gravacao.meta.changes) return json({erro:'Esse evento não está mais disponível.'},404);
   if(anterior?.status!==dados.status && ctx?.waitUntil) {
     ctx.waitUntil(Promise.allSettled([...new Set(regentes)].map(regente=>pushAvisar(env,'regente',regente))));
   }
@@ -1121,15 +1469,15 @@ async function rotaExcluirEnsaio(request,env,id) {
 async function rotaCompromissosRegente(request,env) {
   const regente=await obterConta(request,env);
   if(!regente)return json({erro:'Cadastre-se como regente para ver confirmações.'},401);
-  const [eventos,musicos,confirmacoes]=await Promise.all([
-    compromissosFuturos(env),
+  const eventos = await compromissosFuturos(env);
+  const [musicos,confirmacoes]=await Promise.all([
     env.DB.prepare('SELECT id,nome,instrumento,grupos FROM musicos').all(),
     env.DB.prepare('SELECT musico_id,tipo,referencia,status FROM presencas_musicos').all()
   ]);
   const estados=new Map(confirmacoes.results.map(r=>[r.musico_id+'|'+r.tipo+'|'+r.referencia,r.status]));
   return json(eventos.filter(e=>regente.grupos.includes(e.grupo)).map(e=>({
-    tipo:e.tipo,referencia:e.referencia,grupo:e.grupo,data:e.data,horario:e.horario,local:e.local,observacoes:e.observacoes,
-    pode_excluir:e.tipo==='ensaio'&&e.regente_id===regente.id,
+    tipo:e.tipo,referencia:e.referencia,grupo:e.grupo,data:e.data,horario:e.horario,local:e.local,observacoes:e.observacoes,evento_nome:e.evento_nome,
+    pode_excluir:e.tipo==='ensaio'&&!e.evento_nome&&e.regente_id===regente.id,
     confirmacoes:musicos.results.filter(m=>{
       try{return JSON.parse(m.grupos).includes(e.grupo);}catch{return false;}
     }).map(m=>({nome:m.nome,instrumento:m.instrumento,status:estados.get(m.id+'|'+e.tipo+'|'+e.referencia)||null}))
@@ -1154,6 +1502,16 @@ export default {
         if (origin && origin !== url.origin) return json({erro:'Origem inválida.'},403);
         if (request.headers.get('Sec-Fetch-Site') === 'cross-site') return json({erro:'Origem inválida.'},403);
       }
+      if (url.pathname === '/api/eventos') {
+        if (request.method === 'POST') return await criarEvento(request,env,ctx);
+        if (request.method === 'GET') return await listarEventos(request,env,'midia');
+      }
+      if (request.method === 'GET' && url.pathname === '/api/regente/eventos') return await listarEventos(request,env,'regente');
+      if (request.method === 'GET' && url.pathname === '/api/musicos/eventos') return await listarEventos(request,env,'musicos');
+      const excluirProgramacao = url.pathname.match(/^\/api\/eventos\/([0-9a-f-]{36})$/);
+      if (request.method === 'DELETE' && excluirProgramacao) return await excluirEvento(request,env,excluirProgramacao[1]);
+      const louvorEvento = url.pathname.match(/^\/api\/eventos\/([0-9a-f-]{36})\/hinos\/([1-9][0-9]?)\/recebido$/);
+      if (request.method === 'POST' && louvorEvento) return await confirmarLouvorEvento(request,env,ctx,louvorEvento[1],Number(louvorEvento[2]));
       if (request.method === 'GET' && url.pathname === '/api/push/config') {
         const chaves = await pushPreparar(env);
         return json({chavePublica:chaves.publica});
